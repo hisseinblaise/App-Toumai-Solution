@@ -1,0 +1,7 @@
+{
+  "name": "App-Toumai-Solution",
+  "integrations": {
+    "capacitor": {}
+  },
+  "type": "angular-standalone"
+}
