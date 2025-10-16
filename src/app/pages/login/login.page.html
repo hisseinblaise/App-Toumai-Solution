@@ -1,0 +1,92 @@
+
+<!-- <ion-content [fullscreen]="true">
+  <ion-header collapse="condense">
+    <ion-toolbar>
+      <ion-title size="large">login</ion-title>
+    </ion-toolbar>
+  </ion-header>
+</ion-content> -->
+
+  <!-- EN-TÊTE (CORRIGÉ : Suppression des balises Ionic non reconnues) -->
+    <header style="background-color: #2563EB; padding: 1rem; box-shadow: 0 4px 6px -1px rgba(0,0,0,0.1); color: white;">
+      <h1 style="font-size: 1.5rem; font-weight: 600; text-align: center;">Connexion</h1>
+    </header>
+
+    <!-- MAIN : Utilisation de classes CSS pures pour le centrage et la couleur de fond -->
+    <main class="login-main">
+      <!-- Conteneur centré et responsive (similaire à ion-card) -->
+      <div class="login-card">
+        <h2 style="text-align: center; font-size: 1.875rem; font-weight: 700; color: #1F2937; margin-bottom: 1.5rem;">
+          Toumai Solutions
+        </h2>
+
+        <!-- Affichage du message d'erreur (similaire à ion-alert) -->
+        @if (errorMsg()) {
+          <div class="error-alert" role="alert">
+            <strong style="font-weight: 700;">Erreur de connexion: </strong>
+            <span style="display: block;">{{ errorMsg() }}</span>
+            <span class="close-alert" (click)="errorMsg.set(null)">
+              &times;
+            </span>
+          </div>
+        }
+        
+        <form [formGroup]="loginForm" (ngSubmit)="onSubmit()">
+          <!-- Champ Email -->
+          <div style="margin-bottom: 1rem;">
+            <label for="email" class="form-label">Email</label>
+            <input
+              id="email"
+              type="email"
+              formControlName="email"
+              placeholder="votre.email@toumai.com"
+              autocomplete="email"
+              aria-required="true"
+              class="form-input"
+            />
+            @if (loginForm.controls['email'].invalid && loginForm.controls['email'].touched) {
+              <p class="validation-error">Email est requis et doit être valide.</p>
+            }
+          </div>
+
+          <!-- Champ Mot de passe -->
+          <div style="margin-bottom: 1.5rem;">
+            <label for="password" class="form-label">Mot de passe</label>
+            <input
+              id="password"
+              type="password"
+              formControlName="password"
+              placeholder="********"
+              autocomplete="current-password"
+              aria-required="true"
+              class="form-input"
+            />
+            @if (loginForm.controls['password'].invalid && loginForm.controls['password'].touched) {
+              <p class="validation-error">Mot de passe est requis.</p>
+            }
+          </div>
+
+          <!-- Bouton de connexion -->
+          <button
+            type="submit"
+            [disabled]="isSubmitting() || loginForm.invalid"
+            class="submit-button"
+            [style.opacity]="(isSubmitting() || loginForm.invalid) ? 0.5 : 1"
+          >
+            @if (isSubmitting()) {
+              <!-- Spinner CSS pur -->
+              <div class="spinner"></div>
+              Connexion en cours...
+            } @else {
+              Se connecter
+            }
+          </button>
+        </form>
+
+        <div style="text-align: center; margin-top: 1.5rem;">
+          <a href="/register" style="color: #2563EB; text-decoration: none; font-size: 0.875rem; font-weight: 500;">
+            Pas encore de compte ? S'inscrire
+          </a>
+        </div>
+      </div>
+    </main>
